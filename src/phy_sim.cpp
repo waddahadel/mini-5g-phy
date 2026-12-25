@@ -77,16 +77,25 @@ std::vector<std::complex<double>> modulate(const std::vector<uint8_t> &bits,
 std::vector<uint8_t>
 demodulate(const std::vector<std::complex<double>> &symbols, Modulation mod) {
   std::vector<uint8_t> bits;
+  bits.reserve(symbols.size() * static_cast<int>(mod));
 
   if (mod == Modulation::QPSK) {
-    // TODO 5: For each symbol `s` in `symbols`:
-    // Push 1 if s.real() >= 0.0 else 0
-    // Push 1 if s.imag() >= 0.0 else 0
+    for (const auto &s : symbols) {
+      bits.push_back(s.real() >= 0.0 ? 1 : 0);
+      bits.push_back(s.imag() >= 0.0 ? 1 : 0);
+    }
   } else {
-    // TODO 6: For each symbol `s` in `symbols`:
-    // Undo normalization by multiplying real and imag by kSqrt10.
-    // Call demap_pam4_to_2bits for real and imag, then push all 4 bits.
+    for (const auto &s : symbols) {
+      uint8_t b0, b1, b2, b3;
+      demap_pam4_to_2bits(s.real() * kSqrt10, b0, b1);
+      demap_pam4_to_2bits(s.imag() * kSqrt10, b2, b3);
+      bits.push_back(b0);
+      bits.push_back(b1);
+      bits.push_back(b2);
+      bits.push_back(b3);
+    }
   }
+
   return bits;
 }
 
