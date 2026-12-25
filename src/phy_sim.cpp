@@ -58,14 +58,19 @@ std::vector<std::complex<double>> modulate(const std::vector<uint8_t> &bits,
   symbols.reserve(bits.size() / bps);
 
   if (mod == Modulation::QPSK) {
-    // TODO 3: Loop through `bits` 2 at a time.
-    // Map bit 0 -> -1.0 and bit 1 -> +1.0 for real (bits[i]) and imag
-    // (bits[i+1]). Multiply both by kInvSqrt2 and push_back to `symbols`.
+    for (size_t i = 0; i < bits.size(); i += 2) {
+      double re = (bits[i] == 0) ? -1.0 : 1.0;
+      double im = (bits[i + 1] == 0) ? -1.0 : 1.0;
+      symbols.emplace_back(re * kInvSqrt2, im * kInvSqrt2);
+    }
   } else {
-    // TODO 4: Loop through `bits` 4 at a time.
-    // Use map_2bits_to_pam4 for real (bits[i], bits[i+1]) and imag (bits[i+2],
-    // bits[i+3]). Multiply both by kInvSqrt10 and push_back to `symbols`.
+    for (size_t i = 0; i < bits.size(); i += 4) {
+      double re = map_2bits_to_pam4(bits[i], bits[i + 1]);
+      double im = map_2bits_to_pam4(bits[i + 2], bits[i + 3]);
+      symbols.emplace_back(re * kInvSqrt10, im * kInvSqrt10);
+    }
   }
+
   return symbols;
 }
 
