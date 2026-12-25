@@ -1,0 +1,5 @@
+if(EXISTS "C:/Users/Waddah Adel/Desktop/Projects/mini-5g-phy/build/phy_tests[1]_tests.cmake")
+  include("C:/Users/Waddah Adel/Desktop/Projects/mini-5g-phy/build/phy_tests[1]_tests.cmake")
+else()
+  add_test(phy_tests_NOT_BUILT phy_tests_NOT_BUILT)
+endif()

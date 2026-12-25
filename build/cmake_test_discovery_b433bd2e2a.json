@@ -1,0 +1,32 @@
+{
+  "tests": 4,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "PhySimTest",
+      "tests": 4,
+      "testsuite": [
+        {
+          "name": "QpskRoundTripNoNoise",
+          "file": "C:\\Users\\Waddah Adel\\Desktop\\Projects\\mini-5g-phy\\tests\\test_phy_sim.cpp",
+          "line": 4
+        },
+        {
+          "name": "Qam16RoundTripNoNoise",
+          "file": "C:\\Users\\Waddah Adel\\Desktop\\Projects\\mini-5g-phy\\tests\\test_phy_sim.cpp",
+          "line": 10
+        },
+        {
+          "name": "HighSnrHasZeroBler",
+          "file": "C:\\Users\\Waddah Adel\\Desktop\\Projects\\mini-5g-phy\\tests\\test_phy_sim.cpp",
+          "line": 16
+        },
+        {
+          "name": "HarqReducesResidualBler",
+          "file": "C:\\Users\\Waddah Adel\\Desktop\\Projects\\mini-5g-phy\\tests\\test_phy_sim.cpp",
+          "line": 27
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Waddah Adel\Desktop\Projects\mini-5g-phy\build\CMakeFiles\330defafccee88ca4ea506437d39b744\INSTALL_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{13781ED3-79D4-34A8-8521-DC8ECE451B55}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

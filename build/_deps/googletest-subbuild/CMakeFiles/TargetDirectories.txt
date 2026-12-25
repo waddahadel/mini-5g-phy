@@ -1,0 +1,3 @@
+C:/Users/Waddah Adel/Desktop/Projects/mini-5g-phy/build/_deps/googletest-subbuild/CMakeFiles/googletest-populate.dir
+C:/Users/Waddah Adel/Desktop/Projects/mini-5g-phy/build/_deps/googletest-subbuild/CMakeFiles/ALL_BUILD.dir
+C:/Users/Waddah Adel/Desktop/Projects/mini-5g-phy/build/_deps/googletest-subbuild/CMakeFiles/ZERO_CHECK.dir
