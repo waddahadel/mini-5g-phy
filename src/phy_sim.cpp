@@ -124,33 +124,53 @@ SimResult run_simulation(const SimConfig &cfg) {
     std::vector<std::complex<double>> combined_rx(tx_syms.size(), {0.0, 0.0});
     bool crc_pass = false;
 
-    // TODO 7: Implement the HARQ retransmission loop:
-    // Loop `attempt` from 1 to cfg.max_harq_tx:
-    //   1. Increment `total_transmissions`.
-    //   2. For each symbol, add complex AWGN noise:
-    //   std::complex<double>(awgn(rng), awgn(rng))
-    //      and accumulate it into `combined_rx[i]` (Chase Combining).
-    //   3. Create an `avg_rx` vector where avg_rx[i] = combined_rx[i] /
-    //   attempt.
-    //   4. Demodulate `avg_rx` into `rx_bits`.
-    //   5. If `rx_bits == tx_bits`, set `crc_pass = true` and break.
-    //   6. Otherwise, if `attempt == 1`, increment `initial_failures`.
+    for (int attempt = 1; attempt <= cfg.max_harq_tx; ++attempt) {
+      ++total_transmissions;
+
+      // 2. Add AWGN noise and accumulate into combined_rx (Chase Combining)
+      for (size_t i = 0; i < tx_syms.size(); ++i) {
+        std::complex<double> noisy_rx =
+            tx_syms[i] + std::complex<double>(awgn(rng), awgn(rng));
+        combined_rx[i] += noisy_rx;
+      }
+
+      // 3. Average the combined symbols across attempts so far
+      std::vector<std::complex<double>> avg_rx(tx_syms.size());
+      const double inv_attempt = 1.0 / static_cast<double>(attempt);
+      for (size_t i = 0; i < tx_syms.size(); ++i) {
+        avg_rx[i] = combined_rx[i] * inv_attempt;
+      }
+
+      // 4 & 5. Demodulate and check if the message arrived error-free
+      const auto rx_bits = demodulate(avg_rx, cfg.mod);
+      if (rx_bits == tx_bits) {
+        crc_pass = true;
+        break;
+      }
+
+      // 6. Track if the very first transmission failed
+      if (attempt == 1) {
+        ++initial_failures;
+      }
+    }
 
     if (!crc_pass) {
       ++residual_failures;
     }
   }
 
-  // TODO 8: Populate and return `SimResult`:
-  // - initial_bler = initial_failures / num_blocks
-  // - residual_bler = residual_failures / num_blocks
-  // - avg_harq_tx = total_transmissions / num_blocks
-  // - spectral_eff = bits_per_symbol * (1.0 - residual_bler) / avg_harq_tx
   SimResult res;
   res.snr_db = cfg.snr_db;
   res.modulation = (cfg.mod == Modulation::QPSK) ? "QPSK" : "16QAM";
   res.total_blocks = cfg.num_blocks;
   res.failed_blocks = residual_failures;
+  res.initial_bler = static_cast<double>(initial_failures) / cfg.num_blocks;
+  res.residual_bler = static_cast<double>(residual_failures) / cfg.num_blocks;
+  res.avg_harq_tx = static_cast<double>(total_transmissions) / cfg.num_blocks;
+
+  const double bps = static_cast<double>(static_cast<int>(cfg.mod));
+  res.spectral_eff = bps * (1.0 - res.residual_bler) / res.avg_harq_tx;
+
   return res;
 }
 
